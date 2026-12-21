@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 664" width="900" height="664" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" width="900" height="680" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
   <defs>
     <pattern id="mbgrid" width="30" height="30" patternUnits="userSpaceOnUse" x="40" y="78">
       <path d="M30,0 L0,0 L0,30" fill="none" stroke="#9fb3c8" stroke-width="0.8"/>
@@ -7,7 +7,7 @@
       <path d="M32,0 L0,0 L0,32" fill="none" stroke="#e6bdb7" stroke-width="0.8" stroke-dasharray="3 3"/>
     </pattern>
   </defs>
-  <rect width="900" height="664" fill="#ffffff"/>
+  <rect width="900" height="680" fill="#ffffff"/>
 
   <text x="30" y="32" font-size="17" font-weight="700" fill="#333">一帧 H.264 的整体构图</text>
 
@@ -63,7 +63,7 @@
   <line x1="20" y1="300" x2="880" y2="300" stroke="#e0e0e0"/>
 
   <!-- ================= ② 码流结构 ================= -->
-  <text x="30" y="328" font-size="14" font-weight="600" fill="#555">② 码流结构：这一帧在码流里怎么存（访问单元 Access Unit = 一帧）</text>
+  <text x="30" y="328" font-size="14" font-weight="600" fill="#555">② 码流结构：一个 IDR 帧在码流里怎么存（访问单元 Access Unit = 一帧）</text>
 
   <g font-size="13" text-anchor="middle">
     <rect x="40" y="345" width="80" height="44" rx="6" fill="#fff" stroke="#999" stroke-dasharray="4 3"/>
@@ -74,14 +74,20 @@
     <text x="252" y="372" fill="#333">PPS (8)</text>
     <rect x="298" y="345" width="80" height="44" rx="6" fill="#fff" stroke="#999" stroke-dasharray="4 3"/>
     <text x="338" y="372" fill="#666">SEI (6)</text>
-    <rect x="384" y="345" width="230" height="44" rx="6" fill="#e8f1fb" stroke="#4a7fc1" stroke-width="1.5"/>
-    <text x="499" y="372" fill="#2c5a94" font-weight="600">Slice 0 的 NALU（5）</text>
-    <rect x="620" y="345" width="230" height="44" rx="6" fill="#eaf6ec" stroke="#4a9a5a" stroke-width="1.5"/>
-    <text x="735" y="372" fill="#2f7040" font-weight="600">Slice 1 的 NALU（5）</text>
+    <rect x="392" y="349" width="140" height="36" rx="6" fill="#e8f1fb" stroke="#4a7fc1" stroke-width="1.5"/>
+    <text x="462" y="372" fill="#2c5a94" font-weight="600">Slice 0（5）</text>
+    <rect x="540" y="349" width="140" height="36" rx="6" fill="#eaf6ec" stroke="#4a9a5a" stroke-width="1.5"/>
+    <text x="610" y="372" fill="#2f7040" font-weight="600">Slice 1（5）</text>
+    <text x="700" y="372" fill="#888">…</text>
+    <rect x="720" y="349" width="128" height="36" rx="6" fill="#fff" stroke="#4a7fc1" stroke-dasharray="4 3"/>
+    <text x="784" y="372" fill="#4a7fc1">Slice N−1（5）</text>
   </g>
+  <!-- 片 NALU 组：N 个，N ≥ 1 -->
+  <rect x="384" y="341" width="472" height="52" rx="8" fill="none" stroke="#4a7fc1" stroke-width="1.6"/>
+  <text x="856" y="336" text-anchor="end" font-size="12" font-weight="600" fill="#2c5a94">片 NALU × N（N ≥ 1，由编码器决定）</text>
 
-  <line x1="384" y1="389" x2="40" y2="440" stroke="#4a7fc1" stroke-width="1" stroke-dasharray="4 3"/>
-  <line x1="614" y1="389" x2="850" y2="440" stroke="#4a7fc1" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="392" y1="385" x2="40" y2="440" stroke="#4a7fc1" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="532" y1="385" x2="850" y2="440" stroke="#4a7fc1" stroke-width="1" stroke-dasharray="4 3"/>
 
   <g font-size="13" text-anchor="middle">
     <rect x="40" y="440" width="110" height="44" rx="6" fill="#fff7e8" stroke="#d19a3a"/>
@@ -139,6 +145,7 @@
     <text x="788" y="598">变换量化后的差值</text>
   </g>
 
-  <text x="40" y="626" font-size="12" fill="#888">每个方框是一个 NALU，括号里是 nal_unit_type；虚线表示可选；SPS / PPS 一般只出现在 IDR 前；非 IDR 帧的片类型为 1</text>
-  <text x="40" y="648" font-size="12" fill="#666">对应关系：一帧 ↔ 一个访问单元；一个 Slice ↔ 一个 Slice NALU；Slice Data ↔ 这个 Slice 里的全部宏块</text>
+  <text x="40" y="622" font-size="12" fill="#888">每个方框是一个 NALU，括号里是 nal_unit_type；虚线表示可选。</text>
+  <text x="40" y="640" font-size="12" fill="#888">画面切成几个 Slice，就有几个片 NALU（上半部分画的是 2 个）；默认常见 N = 1。非 IDR 帧通常没有 SPS / PPS，片类型为 1。</text>
+  <text x="40" y="664" font-size="12" fill="#666">对应关系：一帧 ↔ 一个访问单元；一个 Slice ↔ 一个 Slice NALU；Slice Data ↔ 这个 Slice 里的全部宏块</text>
 </svg>
