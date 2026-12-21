@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 664" width="900" height="664" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <pattern id="mbgrid" width="30" height="30" patternUnits="userSpaceOnUse" x="40" y="78">
+      <path d="M30,0 L0,0 L0,30" fill="none" stroke="#9fb3c8" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="subgrid" width="32" height="32" patternUnits="userSpaceOnUse" x="440" y="86">
+      <path d="M32,0 L0,0 L0,32" fill="none" stroke="#e6bdb7" stroke-width="0.8" stroke-dasharray="3 3"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="664" fill="#ffffff"/>
+
+  <text x="30" y="32" font-size="17" font-weight="700" fill="#333">一帧 H.264 的整体构图</text>
+
+
+  <!-- ================= ① 空间结构 ================= -->
+  <text x="30" y="62" font-size="14" font-weight="600" fill="#555">① 空间结构：一帧画面怎么切</text>
+
+  <!-- 画面：10×6 宏块，上 3 行 Slice 0，下 3 行 Slice 1 -->
+  <rect x="40" y="78" width="300" height="90" fill="#e8f1fb"/>
+  <rect x="40" y="168" width="300" height="90" fill="#eaf6ec"/>
+  <rect x="40" y="78" width="300" height="180" fill="url(#mbgrid)"/>
+  <rect x="40" y="78" width="300" height="180" fill="none" stroke="#555" stroke-width="1.5"/>
+  <line x1="40" y1="168" x2="340" y2="168" stroke="#333" stroke-width="2.2"/>
+  <text x="350" y="128" font-size="13" font-weight="600" fill="#2c5a94">Slice 0</text>
+  <text x="350" y="218" font-size="13" font-weight="600" fill="#2f7040">Slice 1</text>
+  <!-- 选中的宏块 -->
+  <rect x="130" y="108" width="30" height="30" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+
+  <text x="40" y="280" font-size="12" fill="#666">一帧（Picture）切成 1 个或多个 Slice；每个 Slice 由若干宏块按从左到右、从上到下的顺序排列</text>
+
+  <!-- 放大线 -->
+  <line x1="160" y1="108" x2="440" y2="86" stroke="#c0392b" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="160" y1="138" x2="440" y2="214" stroke="#c0392b" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- 宏块放大 -->
+  <text x="440" y="78" font-size="12" font-weight="600" fill="#c0392b">宏块 Macroblock（YUV 4:2:0）</text>
+  <rect x="440" y="86" width="128" height="128" fill="#ffffff"/>
+  <rect x="440" y="86" width="128" height="128" fill="url(#subgrid)"/>
+  <rect x="440" y="86" width="128" height="128" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+  <text x="504" y="155" text-anchor="middle" font-size="15" font-weight="600" fill="#333">Y</text>
+  <rect x="588" y="86" width="64" height="64" fill="#fdf2e3" stroke="#d19a3a"/>
+  <text x="620" y="123" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Cb</text>
+  <rect x="588" y="150" width="64" height="64" fill="#fdf2e3" stroke="#d19a3a"/>
+  <text x="620" y="187" text-anchor="middle" font-size="14" font-weight="600" fill="#333">Cr</text>
+  <text x="504" y="232" text-anchor="middle" font-size="12" fill="#444">亮度 16×16</text>
+  <text x="620" y="232" text-anchor="middle" font-size="12" fill="#444">色度 8×8 ×2</text>
+  <text x="440" y="256" font-size="12" fill="#666">还能再切成子块：16×8 / 8×8 / 4×4 …</text>
+
+  <!-- 层级 -->
+  <g font-size="12" fill="#333">
+    <rect x="690" y="78" width="180" height="30" rx="5" fill="#f2f2f2" stroke="#888"/>
+    <text x="700" y="98">序列：从 IDR 起，共用 SPS</text>
+    <rect x="690" y="116" width="180" height="30" rx="5" fill="#f2f2f2" stroke="#888"/>
+    <text x="700" y="136">帧 Picture：引用一个 PPS</text>
+    <rect x="690" y="154" width="180" height="30" rx="5" fill="#e8f1fb" stroke="#4a7fc1"/>
+    <text x="700" y="174">Slice：可以独立解码</text>
+    <rect x="690" y="192" width="180" height="30" rx="5" fill="#fff" stroke="#c0392b"/>
+    <text x="700" y="212">宏块 MB：16×16 像素</text>
+    <rect x="690" y="230" width="180" height="30" rx="5" fill="#fff" stroke="#e6bdb7"/>
+    <text x="700" y="250">子块：最小 4×4</text>
+  </g>
+
+  <line x1="20" y1="300" x2="880" y2="300" stroke="#e0e0e0"/>
+
+  <!-- ================= ② 码流结构 ================= -->
+  <text x="30" y="328" font-size="14" font-weight="600" fill="#555">② 码流结构：这一帧在码流里怎么存（访问单元 Access Unit = 一帧）</text>
+
+  <g font-size="13" text-anchor="middle">
+    <rect x="40" y="345" width="80" height="44" rx="6" fill="#fff" stroke="#999" stroke-dasharray="4 3"/>
+    <text x="80" y="372" fill="#666">AUD (9)</text>
+    <rect x="126" y="345" width="80" height="44" rx="6" fill="#f2f2f2" stroke="#888"/>
+    <text x="166" y="372" fill="#333">SPS (7)</text>
+    <rect x="212" y="345" width="80" height="44" rx="6" fill="#f2f2f2" stroke="#888"/>
+    <text x="252" y="372" fill="#333">PPS (8)</text>
+    <rect x="298" y="345" width="80" height="44" rx="6" fill="#fff" stroke="#999" stroke-dasharray="4 3"/>
+    <text x="338" y="372" fill="#666">SEI (6)</text>
+    <rect x="384" y="345" width="230" height="44" rx="6" fill="#e8f1fb" stroke="#4a7fc1" stroke-width="1.5"/>
+    <text x="499" y="372" fill="#2c5a94" font-weight="600">Slice 0 的 NALU（5）</text>
+    <rect x="620" y="345" width="230" height="44" rx="6" fill="#eaf6ec" stroke="#4a9a5a" stroke-width="1.5"/>
+    <text x="735" y="372" fill="#2f7040" font-weight="600">Slice 1 的 NALU（5）</text>
+  </g>
+
+  <line x1="384" y1="389" x2="40" y2="440" stroke="#4a7fc1" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="614" y1="389" x2="850" y2="440" stroke="#4a7fc1" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <g font-size="13" text-anchor="middle">
+    <rect x="40" y="440" width="110" height="44" rx="6" fill="#fff7e8" stroke="#d19a3a"/>
+    <text x="95" y="461" fill="#333">起始码 / 长度</text>
+    <rect x="156" y="440" width="110" height="44" rx="6" fill="#f2f2f2" stroke="#888"/>
+    <text x="211" y="461" fill="#333">NAL Header 1B</text>
+    <rect x="272" y="440" width="150" height="44" rx="6" fill="#e8f1fb" stroke="#4a7fc1"/>
+    <text x="347" y="461" fill="#333">Slice Header</text>
+    <rect x="428" y="440" width="330" height="44" rx="6" fill="#e8f1fb" stroke="#4a7fc1"/>
+    <text x="593" y="461" fill="#333">Slice Data（宏块序列）</text>
+    <text x="593" y="477" font-size="10" fill="#999">附录 A（暂缓）</text>
+    <rect x="764" y="440" width="86" height="44" rx="6" fill="#fff" stroke="#999"/>
+    <text x="807" y="461" fill="#666">尾部对齐</text>
+  </g>
+  <g font-size="10" fill="#999" text-anchor="middle">
+    <text x="95" y="477">第五章</text>
+    <text x="211" y="477">第三章</text>
+    <text x="347" y="477">第四章</text>
+    <text x="807" y="477">第三章</text>
+  </g>
+
+  <line x1="428" y1="484" x2="40" y2="540" stroke="#4a7fc1" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="758" y1="484" x2="330" y2="540" stroke="#4a7fc1" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <g font-size="13" text-anchor="middle">
+    <rect x="40" y="540" width="66" height="40" rx="5" fill="#fff" stroke="#c0392b" stroke-width="1.6"/>
+    <text x="73" y="565" fill="#333">MB 0</text>
+    <rect x="112" y="540" width="66" height="40" rx="5" fill="#fff" stroke="#888"/>
+    <text x="145" y="565" fill="#333">MB 1</text>
+    <rect x="184" y="540" width="66" height="40" rx="5" fill="#fff" stroke="#888"/>
+    <text x="217" y="565" fill="#333">MB 2</text>
+    <text x="290" y="565" fill="#666">…</text>
+  </g>
+
+  <line x1="106" y1="580" x2="370" y2="580" stroke="#c0392b" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="340" y="564" font-size="13" fill="#c0392b" text-anchor="middle">=</text>
+
+  <g font-size="12" text-anchor="middle">
+    <rect x="370" y="540" width="80" height="40" rx="5" fill="#fff" stroke="#c0392b"/>
+    <text x="410" y="565" fill="#333">mb_type</text>
+    <rect x="456" y="540" width="130" height="40" rx="5" fill="#fff" stroke="#c0392b"/>
+    <text x="521" y="565" fill="#333">预测信息</text>
+    <rect x="592" y="540" width="60" height="40" rx="5" fill="#fff" stroke="#c0392b"/>
+    <text x="622" y="565" fill="#333">CBP</text>
+    <rect x="658" y="540" width="62" height="40" rx="5" fill="#fff" stroke="#c0392b"/>
+    <text x="689" y="565" fill="#333">ΔQP</text>
+    <rect x="726" y="540" width="124" height="40" rx="5" fill="#fff" stroke="#c0392b"/>
+    <text x="788" y="565" fill="#333">残差系数</text>
+  </g>
+  <g font-size="11" fill="#888" text-anchor="middle">
+    <text x="410" y="598">宏块类型</text>
+    <text x="521" y="598">帧内模式 / 运动矢量</text>
+    <text x="622" y="598">哪些块有残差</text>
+    <text x="689" y="598">量化调整</text>
+    <text x="788" y="598">变换量化后的差值</text>
+  </g>
+
+  <text x="40" y="626" font-size="12" fill="#888">每个方框是一个 NALU，括号里是 nal_unit_type；虚线表示可选；SPS / PPS 一般只出现在 IDR 前；非 IDR 帧的片类型为 1</text>
+  <text x="40" y="648" font-size="12" fill="#666">对应关系：一帧 ↔ 一个访问单元；一个 Slice ↔ 一个 Slice NALU；Slice Data ↔ 这个 Slice 里的全部宏块</text>
+</svg>

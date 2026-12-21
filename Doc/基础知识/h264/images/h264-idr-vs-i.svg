@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#777"/>
+    </marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <rect width="720" height="440" fill="#ffffff"/>
+
+  <!-- ========== 上半：普通 I 帧（Open GOP） ========== -->
+  <text x="30" y="36" font-size="15" font-weight="600" fill="#333">普通 I 帧（Open GOP）：后面的帧还能“越过”它往前参考</text>
+  <text x="30" y="56" font-size="12" fill="#888">方框按显示序排列；箭头从被参考帧指向参考它的帧</text>
+
+  <!-- 参考箭头 -->
+  <path d="M100,100 Q145,68 190,100" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#a-red)"/>
+  <path d="M100,100 Q190,44 280,100" fill="none" stroke="#c0392b" stroke-width="1.6" marker-end="url(#a-red)"/>
+  <path d="M370,100 Q325,68 280,100" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a-gray)"/>
+  <path d="M370,100 Q280,44 190,100" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a-gray)"/>
+  <path d="M370,100 Q415,70 460,100" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a-gray)"/>
+  <path d="M640,100 Q595,70 550,100" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a-gray)"/>
+
+  <!-- 帧 -->
+  <rect x="68" y="100" width="64" height="56" rx="6" fill="#e8f1fb" stroke="#4a7fc1"/>
+  <text x="100" y="134" text-anchor="middle" font-size="16" font-weight="600" fill="#333">P</text>
+  <rect x="158" y="100" width="64" height="56" rx="6" fill="#ffffff" stroke="#c0392b" stroke-width="1.6"/>
+  <text x="190" y="134" text-anchor="middle" font-size="16" font-weight="600" fill="#c0392b">B</text>
+  <rect x="248" y="100" width="64" height="56" rx="6" fill="#ffffff" stroke="#c0392b" stroke-width="1.6"/>
+  <text x="280" y="134" text-anchor="middle" font-size="16" font-weight="600" fill="#c0392b">B</text>
+  <rect x="338" y="100" width="64" height="56" rx="6" fill="#d6d6d6" stroke="#666"/>
+  <text x="370" y="134" text-anchor="middle" font-size="16" font-weight="600" fill="#333">I</text>
+  <rect x="428" y="100" width="64" height="56" rx="6" fill="#ffffff" stroke="#888"/>
+  <text x="460" y="134" text-anchor="middle" font-size="16" font-weight="600" fill="#333">B</text>
+  <rect x="518" y="100" width="64" height="56" rx="6" fill="#ffffff" stroke="#888"/>
+  <text x="550" y="134" text-anchor="middle" font-size="16" font-weight="600" fill="#333">B</text>
+  <rect x="608" y="100" width="64" height="56" rx="6" fill="#e8f1fb" stroke="#4a7fc1"/>
+  <text x="640" y="134" text-anchor="middle" font-size="16" font-weight="600" fill="#333">P</text>
+
+  <text x="100" y="174" text-anchor="middle" font-size="12" fill="#888">上一组</text>
+  <text x="235" y="174" text-anchor="middle" font-size="12" fill="#c0392b">解码序在 I 之后</text>
+
+  <text x="30" y="200" font-size="13" fill="#c0392b">从这个 I 开始解码（seek / 中途拉流）：两个红色 B 缺少参考帧 P，只能丢弃或花屏</text>
+
+  <line x1="20" y1="222" x2="700" y2="222" stroke="#e0e0e0"/>
+
+  <!-- ========== 下半：IDR（Closed GOP） ========== -->
+  <text x="30" y="254" font-size="15" font-weight="600" fill="#333">IDR 帧（Closed GOP）：清空参考帧缓冲（DPB），形成一堵“参考墙”</text>
+
+  <!-- 参考箭头 -->
+  <path d="M190,310 Q145,280 100,310" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a-gray)"/>
+  <path d="M280,310 Q325,280 370,310" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a-gray)"/>
+  <path d="M280,310 Q415,244 550,310" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a-gray)"/>
+  <path d="M550,310 Q505,280 460,310" fill="none" stroke="#777" stroke-width="1.4" marker-end="url(#a-gray)"/>
+  <path d="M190,310 Q280,262 370,310" fill="none" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <circle cx="300" cy="287" r="11" fill="#ffffff" stroke="#c0392b" stroke-width="1.4"/>
+  <path d="M294,281 L306,293 M306,281 L294,293" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- 参考墙 -->
+  <line x1="235" y1="268" x2="235" y2="372" stroke="#c0392b" stroke-width="3"/>
+
+  <!-- 帧 -->
+  <rect x="68" y="310" width="64" height="56" rx="6" fill="#ffffff" stroke="#888"/>
+  <text x="100" y="344" text-anchor="middle" font-size="16" font-weight="600" fill="#333">B</text>
+  <rect x="158" y="310" width="64" height="56" rx="6" fill="#e8f1fb" stroke="#4a7fc1"/>
+  <text x="190" y="344" text-anchor="middle" font-size="16" font-weight="600" fill="#333">P</text>
+  <rect x="248" y="310" width="64" height="56" rx="6" fill="#d6d6d6" stroke="#666"/>
+  <text x="280" y="344" text-anchor="middle" font-size="15" font-weight="600" fill="#333">IDR</text>
+  <rect x="338" y="310" width="64" height="56" rx="6" fill="#ffffff" stroke="#888"/>
+  <text x="370" y="344" text-anchor="middle" font-size="16" font-weight="600" fill="#333">B</text>
+  <rect x="428" y="310" width="64" height="56" rx="6" fill="#ffffff" stroke="#888"/>
+  <text x="460" y="344" text-anchor="middle" font-size="16" font-weight="600" fill="#333">B</text>
+  <rect x="518" y="310" width="64" height="56" rx="6" fill="#e8f1fb" stroke="#4a7fc1"/>
+  <text x="550" y="344" text-anchor="middle" font-size="16" font-weight="600" fill="#333">P</text>
+
+  <text x="145" y="384" text-anchor="middle" font-size="12" fill="#888">上一组</text>
+  <text x="235" y="390" text-anchor="middle" font-size="12" fill="#c0392b">参考墙</text>
+
+  <text x="30" y="418" font-size="13" fill="#2f7040">IDR 之后的帧只能参考 IDR 及其之后的帧 → 从 IDR 开始解码一定完整</text>
+</svg>

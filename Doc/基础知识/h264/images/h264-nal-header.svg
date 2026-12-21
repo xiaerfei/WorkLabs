@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" width="720" height="262" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
+  <rect width="720" height="262" fill="#ffffff"/>
+  <text x="30" y="30" font-size="16" font-weight="700" fill="#333">NAL Header：1 字节 = 8 bit</text>
+
+  <!-- bit 序号 -->
+  <g font-size="11" fill="#999" text-anchor="middle">
+    <text x="115" y="62">bit 7</text><text x="185" y="62">bit 6</text><text x="255" y="62">bit 5</text><text x="325" y="62">bit 4</text>
+    <text x="395" y="62">bit 3</text><text x="465" y="62">bit 2</text><text x="535" y="62">bit 1</text><text x="605" y="62">bit 0</text>
+  </g>
+
+  <!-- 8 个 bit 格子 -->
+  <rect x="80" y="70" width="70" height="50" fill="#f2f2f2" stroke="#666"/>
+  <rect x="150" y="70" width="70" height="50" fill="#e8f1fb" stroke="#4a7fc1"/>
+  <rect x="220" y="70" width="70" height="50" fill="#e8f1fb" stroke="#4a7fc1"/>
+  <rect x="290" y="70" width="70" height="50" fill="#eaf6ec" stroke="#4a9a5a"/>
+  <rect x="360" y="70" width="70" height="50" fill="#eaf6ec" stroke="#4a9a5a"/>
+  <rect x="430" y="70" width="70" height="50" fill="#eaf6ec" stroke="#4a9a5a"/>
+  <rect x="500" y="70" width="70" height="50" fill="#eaf6ec" stroke="#4a9a5a"/>
+  <rect x="570" y="70" width="70" height="50" fill="#eaf6ec" stroke="#4a9a5a"/>
+  <rect x="80" y="70" width="560" height="50" fill="none" stroke="#333" stroke-width="1.6"/>
+
+  <!-- 示例 0x67 的各位 -->
+  <g font-size="22" font-family="Menlo, Monaco, monospace" text-anchor="middle" fill="#333">
+    <text x="115" y="103">0</text><text x="185" y="103">1</text><text x="255" y="103">1</text><text x="325" y="103">0</text>
+    <text x="395" y="103">0</text><text x="465" y="103">1</text><text x="535" y="103">1</text><text x="605" y="103">1</text>
+  </g>
+
+  <!-- 分组括号 -->
+  <g stroke-width="1.6" fill="none">
+    <path d="M84,130 L84,136 L146,136 L146,130" stroke="#666"/>
+    <path d="M154,130 L154,136 L286,136 L286,130" stroke="#4a7fc1"/>
+    <path d="M294,130 L294,136 L636,136 L636,130" stroke="#4a9a5a"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="115" y="156" font-size="13" font-weight="600" fill="#444">F</text>
+    <text x="115" y="174" font-size="11" fill="#777">1 bit · 必须为 0</text>
+    <text x="220" y="156" font-size="13" font-weight="600" fill="#2c5a94">NRI（nal_ref_idc）</text>
+    <text x="220" y="174" font-size="11" fill="#777">2 bit · 重要程度 0～3</text>
+    <text x="465" y="156" font-size="13" font-weight="600" fill="#2f7040">Type（nal_unit_type）</text>
+    <text x="465" y="174" font-size="11" fill="#777">5 bit · 类型 0～31</text>
+  </g>
+
+  <line x1="30" y1="192" x2="690" y2="192" stroke="#e0e0e0"/>
+  <text x="30" y="216" font-size="13" fill="#333">例：<tspan font-family="Menlo, Monaco, monospace" font-weight="600">0x67</tspan> = 0 | 11 | 00111 → F = 0，NRI = 3，Type = 7（SPS）</text>
+  <text x="30" y="242" font-size="13" fill="#666">代码：<tspan font-family="Menlo, Monaco, monospace">type = byte &amp; 0x1F;  nri = (byte &gt;&gt; 5) &amp; 0x03;</tspan></text>
+</svg>
