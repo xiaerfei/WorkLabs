@@ -25,7 +25,7 @@
   <rect x="170" y="145" width="540" height="95" rx="8" fill="#e8f1fb" stroke="#4a7fc1"/>
   <text x="190" y="171" font-size="15" font-weight="600" fill="#2c5a94">VCL 层（Video Coding Layer）· 负责「压缩」</text>
   <text x="190" y="198" font-size="14" fill="#333">预测 → 变换 → 量化 → 熵编码</text>
-  <text x="690" y="198" text-anchor="end" font-size="12" fill="#888">附录 A（暂缓）</text>
+  <text x="690" y="198" text-anchor="end" font-size="12" fill="#888">附录 A</text>
   <text x="190" y="224" font-size="14" fill="#333">决定每帧是 I / P / B，组成 GOP</text>
   <text x="690" y="224" text-anchor="end" font-size="12" fill="#888">第二章</text>
 

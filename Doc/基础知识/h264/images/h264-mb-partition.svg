@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220" font-family="-apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666"/>
+    </marker>
+  </defs>
+  <rect width="800" height="220" fill="#ffffff"/>
+  <text x="30" y="26" font-size="16" font-weight="700" fill="#333">帧间预测的宏块划分</text>
+
+  <text x="30" y="52" font-size="12" fill="#666">宏块划分（16×16 亮度）</text>
+  <g fill="#e8f1fb" stroke="#4a7fc1" stroke-width="1.4">
+    <rect x="30" y="62" width="100" height="100"/>
+    <rect x="150" y="62" width="100" height="50"/><rect x="150" y="112" width="100" height="50"/>
+    <rect x="270" y="62" width="50" height="100"/><rect x="320" y="62" width="50" height="100"/>
+    <rect x="390" y="62" width="50" height="50"/><rect x="440" y="62" width="50" height="50"/>
+    <rect x="390" y="112" width="50" height="50"/><rect x="440" y="112" width="50" height="50"/>
+  </g>
+  <rect x="390" y="62" width="50" height="50" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+  <g font-size="13" text-anchor="middle" fill="#333">
+    <text x="80" y="182">16×16</text><text x="200" y="182">16×8</text><text x="320" y="182">8×16</text><text x="440" y="182">8×8</text>
+  </g>
+
+  <line x1="492" y1="87" x2="538" y2="87" stroke="#666" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <text x="550" y="66" font-size="12" fill="#666">子宏块划分（每个 8×8 可再分）</text>
+  <g fill="#fdf2e3" stroke="#d19a3a" stroke-width="1.4">
+    <rect x="550" y="78" width="44" height="44"/>
+    <rect x="610" y="78" width="44" height="22"/><rect x="610" y="100" width="44" height="22"/>
+    <rect x="670" y="78" width="22" height="44"/><rect x="692" y="78" width="22" height="44"/>
+    <rect x="730" y="78" width="22" height="22"/><rect x="752" y="78" width="22" height="22"/>
+    <rect x="730" y="100" width="22" height="22"/><rect x="752" y="100" width="22" height="22"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#333">
+    <text x="572" y="142">8×8</text><text x="632" y="142">8×4</text><text x="692" y="142">4×8</text><text x="752" y="142">4×4</text>
+  </g>
+
+  <text x="30" y="210" font-size="12" fill="#666">每个分区各带一个运动矢量（和参考帧索引）：平坦、整体移动的区域用大块，省运动矢量；运动边缘、细节多的区域用小块，预测更准。</text>
+</svg>

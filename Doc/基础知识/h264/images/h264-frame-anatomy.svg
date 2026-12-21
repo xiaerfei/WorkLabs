@@ -92,7 +92,7 @@
     <text x="347" y="461" fill="#333">Slice Header</text>
     <rect x="428" y="440" width="330" height="44" rx="6" fill="#e8f1fb" stroke="#4a7fc1"/>
     <text x="593" y="461" fill="#333">Slice Data（宏块序列）</text>
-    <text x="593" y="477" font-size="10" fill="#999">附录 A（暂缓）</text>
+    <text x="593" y="477" font-size="10" fill="#999">附录 A</text>
     <rect x="764" y="440" width="86" height="44" rx="6" fill="#fff" stroke="#999"/>
     <text x="807" y="461" fill="#666">尾部对齐</text>
   </g>
