@@ -2,6 +2,9 @@
 // 第 1 步：按起始码把文件切成一个个 NALU
 // 第 2 步：拆 NAL Header（NALU 的第一个字节），认出每个 NALU 是什么
 // 第 3 步：删掉载荷里的防竞争字节 03（EBSP → RBSP）
+// 第 4 步：比特读取器 u(n)，读出 SPS 开头的 Profile 和 Level
+// 第 5 步：ue(v)，接着读 SPS 里长度不固定的字段
+// 第 6 步：继续读 SPS，算出画面的宽和高
 //
 // .h264 文件的格式（AnnexB）：NALU 一个接一个排下去，没有文件头，也没有索引，
 // 每个 NALU 前面有一个起始码，用来隔开它们
@@ -21,12 +24,14 @@
 //   |length|NALU1|length|NALU2| ...
 //   +------+-----+------+-----+----
 //
-// 编译：cc -Wall -o h264dump h264dump.c
+// 编译：cc -Wall -o h264dump *.c
 // 运行：./h264dump t.h264
 
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+
+#include "sps.h"
 
 // 从 from 开始找起始码 00 00 01，返回它的位置；找不到就返回 size
 //
@@ -123,6 +128,16 @@ static void print_hex(const char *title, const uint8_t *data, size_t size) {
     printf(size > 32 ? " ...\n" : "\n");
 }
 
+// 处理一个 SPS：先读，再打印
+static void parse_sps(const uint8_t *rbsp, size_t size) {
+    SPS sps = {0};
+    if (read_sps(rbsp, size, &sps)) {
+        print_sps(&sps);
+    } else {
+        printf("    带自定义量化矩阵，暂不支持\n");
+    }
+}
+
 // 处理一个 NALU。nal 指向它的第一个字节（起始码之后）
 static void parse_nalu(const uint8_t *nal, size_t size, int index) {
     // 第一个字节是 NAL Header（位序按 RFC 的习惯：0 是最高位）
@@ -187,6 +202,9 @@ static void parse_nalu(const uint8_t *nal, size_t size, int index) {
     printf("    删掉 %zu 个 03\n", ebsp_size - rbsp_size);
     print_hex("EBSP", ebsp, ebsp_size);
     print_hex("RBSP", rbsp, rbsp_size);
+
+    // 按类型交给对应的函数去解析
+    if (nal_unit_type == 7) parse_sps(rbsp, rbsp_size);
 
     free(rbsp);
 }
